@@ -24,10 +24,8 @@
     }
   </style>
   <link rel="icon" href="favicon.ico" />
-  <link rel="stylesheet" href="https://esm.sh/graphiql@5.2.2/dist/style.css"
-    integrity="sha384-f6GHLfCwoa4MFYUMd3rieGOsIVAte/evKbJhMigNdzUf52U9bV2JQBMQLke0ua+2" crossorigin="anonymous" />
-  <link rel="stylesheet" href="https://esm.sh/@graphiql/plugin-explorer@5.1.1/dist/style.css"
-    integrity="sha384-vTFGj0krVqwFXLB7kq/VHR0/j2+cCT/B63rge2mULaqnib2OX7DVLUVksTlqvMab" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://esm.sh/graphiql@6.1.0/dist/style.css"
+    integrity="sha384-E7IlzdD8DcNHPQYNqZq6dIA4RtT3ZYvL6Z0KXhws6HaS78ltNx8B/AYPuTRnxsZT" crossorigin="anonymous" />
   <!--
     * Note:
     * The ?standalone flag bundles the module along with all of its `dependencies`, excluding `peerDependencies`, into a single JavaScript file.
@@ -36,27 +34,26 @@
   <script type="importmap">
     {
       "imports": {
-        "react": "https://esm.sh/react@19.2.5",
-        "react/": "https://esm.sh/react@19.2.5/",
-        "react-dom": "https://esm.sh/react-dom@19.2.5",
-        "react-dom/": "https://esm.sh/react-dom@19.2.5/",
-        "graphiql": "https://esm.sh/graphiql@5.2.2?standalone&external=react,react-dom,@graphiql/react,graphql",
-        "graphiql/": "https://esm.sh/graphiql@5.2.2/",
-        "@graphiql/plugin-explorer": "https://esm.sh/@graphiql/plugin-explorer@5.1.1?standalone&external=react,@graphiql/react,graphql",
-        "@graphiql/react": "https://esm.sh/@graphiql/react@0.37.3?standalone&external=react,react-dom,graphql,@graphiql/toolkit,@emotion/is-prop-valid",
-        "@graphiql/toolkit": "https://esm.sh/@graphiql/toolkit@0.11.3?standalone&external=graphql",
-        "graphql": "https://esm.sh/graphql@16.13.2",
+        "react": "https://esm.sh/react@19.3.1",
+        "react/": "https://esm.sh/react@19.3.1/",
+        "react-dom": "https://esm.sh/react-dom@19.3.1",
+        "react-dom/": "https://esm.sh/react-dom@19.3.1/",
+        "graphiql": "https://esm.sh/graphiql@6.1.0?standalone&external=react,react-dom,@graphiql/react,graphql",
+        "graphiql/": "https://esm.sh/graphiql@6.1.0/",
+        "graphiql/setup-workers/esm.sh": "https://esm.sh/graphiql@6.1.0/setup-workers/esm.sh?deps=@graphiql/react@1.1.0",
+        "@graphiql/react": "https://esm.sh/@graphiql/react@1.1.0?standalone&external=react,react-dom,graphql,@graphiql/toolkit,@emotion/is-prop-valid",
+        "@graphiql/toolkit": "https://esm.sh/@graphiql/toolkit@1.0.1?standalone&external=graphql",
+        "graphql": "https://esm.sh/graphql@17.1.0",
         "@emotion/is-prop-valid": "data:text/javascript,"
       },
       "integrity": {
-        "https://esm.sh/react@19.2.5": "sha384-ZNmUQ9QQgyl95nnD/FJTBQn2ZEPTbWtMuWCXTKWNuF6Si7nC+6bvSgk5LWu+ELHn",
-        "https://esm.sh/react-dom@19.2.5": "sha384-qtNxBzn9gBs3CmJItMuvIVyjW3VIU0/rzGhCm9MippVU1BpR/c4VgaFYDIg/FrY2",
-        "https://esm.sh/graphiql@5.2.2": "sha384-MBVZMq1pmz8DwpwIWPWLk2tmS6tGiSi6WwbXvy9NhuDYASAAWd2m96xbxLqszig9",
-        "https://esm.sh/graphiql@5.2.2?standalone&external=react,react-dom,@graphiql/react,graphql": "sha384-SzHBEbcQfhvmwqh5Vtat9k7b/kIzmdVO3KMzQiAYwcxCA9x7vZwFRUgjzN1AeV3q",
-        "https://esm.sh/@graphiql/plugin-explorer@5.1.1": "sha384-83REbLb9KtIhL/6J1n91SLoP0648KOKZLIDdHRx/a0E7T3ajq6PzKz+815SCfN52",
-        "https://esm.sh/@graphiql/react@0.37.3?standalone&external=react,react-dom,graphql,@graphiql/toolkit,@emotion/is-prop-valid": "sha384-iZsbTy9B0VcX2BOTdqMuX0uJ9Hff5GbG2QeOt4OeMp0GHza76dwQaYQYNYkZkIVq",
-        "https://esm.sh/@graphiql/toolkit@0.11.3?standalone&external=graphql": "sha384-ZsnupyYmzpNjF1Z/81zwi4nV352n4P7vm0JOFKiYnAwVGOf9twnEMnnxmxabMBXe",
-        "https://esm.sh/graphql@16.13.2": "sha384-TQg9alwG3P9fzBErDW011vKuyTnrwpBZsl3SdMAh6DwBcv9ezFOl0djGI/68VOyy"
+        "https://esm.sh/react@19.3.1": "sha384-ut1U+oIs0ClaOE7uF1+DZAaHVvYvEJZME3mUuqn95yVqQ70a+8u2LN2LD37JgJkO",
+        "https://esm.sh/react-dom@19.3.1": "sha384-FKbbSw/nINZRM0ej/iwjfXbJeAZMJdBKqKmn/I+aIM4Io5qupmM8sZJxaJZDO0sv",
+        "https://esm.sh/graphiql@6.1.0?standalone&external=react,react-dom,@graphiql/react,graphql": "sha384-k/3t/woRB38Pqc3o1G+HaUE7+rVkTjIgscS31DARh0N5JyGBHdrP0tAhbOeEK3jt",
+        "https://esm.sh/graphiql@6.1.0/setup-workers/esm.sh?deps=@graphiql/react@1.1.0": "sha384-/+mq5+SWudIz+2GKuALwU8Zz4tNUvcyE+wxkjh+ZfOIT4lPT5l2QIL64BhXNJpsZ",
+        "https://esm.sh/@graphiql/react@1.1.0?standalone&external=react,react-dom,graphql,@graphiql/toolkit,@emotion/is-prop-valid": "sha384-Ik1PtVqfSlX47kBXkIy8xNSkZAsvxKFt9KCf+rLpVJvxTZbUxBKPv09SJ5kJ2L0U",
+        "https://esm.sh/@graphiql/toolkit@1.0.1?standalone&external=graphql": "sha384-LJfJElsaFLvP+2p/Cv6GTlXk88pgwUa6vLWpPyyH1KAaiN5DqnxqSg261OtgXolz",
+        "https://esm.sh/graphql@17.1.0": "sha384-hdUYl3n29QjYvHsW+Ytx5SmSpSVSoLFp2IN/zVmKJCSWHtHWJuoxez3Az1mFbBTC"
       }
     }
   </script>
@@ -64,25 +61,12 @@
     // Import React and ReactDOM
     import React from 'react';
     import ReactDOM from 'react-dom/client';
-    // Import GraphiQL and the Explorer plugin
-    import { GraphiQL, HISTORY_PLUGIN } from 'graphiql';
-    import { createGraphiQLFetcher } from '@graphiql/toolkit';
-    import { explorerPlugin } from '@graphiql/plugin-explorer';
+    import { GraphiQL } from 'graphiql';
+    import { useGraphiQL } from '@graphiql/react';
+    import { createTransport } from '@graphiql/toolkit';
     import 'graphiql/setup-workers/esm.sh';
 
-    // Parse the search string to get url parameters.
-    var search = window.location.search;
-    var parameters = {};
-    search
-      .substr(1)
-      .split('&')
-      .forEach(function(entry) {
-        var eq = entry.indexOf('=');
-        if (eq >= 0) {
-          parameters[decodeURIComponent(entry.slice(0, eq))] =
-            decodeURIComponent(entry.slice(eq + 1));
-        }
-      });
+    const parameters = Object.fromEntries(new URLSearchParams(window.location.search));
 
     // if variables was provided, try to format it.
     if (parameters.variables) {
@@ -133,24 +117,44 @@
       history.replaceState(null, null, newSearch);
     }
 
-    const fetcher = createGraphiQLFetcher({
-      url:
-        parameters.fetchURL ||
-        '/graphql',
+    const transport = createTransport({
+      url: parameters.fetchURL || '/graphql',
     });
-    const plugins = [HISTORY_PLUGIN, explorerPlugin()];
+
+    // GraphiQL 6 selects operations through its editor store.
+    function RestoreOperation({ name }) {
+      const operations = useGraphiQL(state => state.operations);
+      const setOperationName = useGraphiQL(state => state.actions.setOperationName);
+      const restored = React.useRef(false);
+
+      React.useEffect(() => {
+        if (
+          !restored.current &&
+          operations?.some(operation => operation.name?.value === name)
+        ) {
+          restored.current = true;
+          setOperationName(name);
+        }
+      }, [name, operations, setOperationName]);
+
+      return null;
+    }
 
     function App() {
-      return React.createElement(GraphiQL, {
-        fetcher: fetcher,
-        initialQuery: parameters.query,
-        initialVariables: parameters.variables,
-        operationName: parameters.operationName,
-        onEditQuery: onEditQuery,
-        onEditVariables: onEditVariables,
-        onEditOperationName: onEditOperationName,
-        plugins,
-      });
+      return React.createElement(
+        GraphiQL,
+        {
+          transport,
+          initialQuery: parameters.query,
+          initialVariables: parameters.variables,
+          onEditQuery,
+          onEditVariables,
+          onEditOperationName,
+        },
+        parameters.operationName
+          ? React.createElement(RestoreOperation, { name: parameters.operationName })
+          : null,
+      );
     }
 
     const container = document.getElementById('graphiql');
