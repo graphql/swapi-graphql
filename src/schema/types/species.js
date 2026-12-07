@@ -97,8 +97,10 @@ have skin.`,
     },
     homeworld: {
       type: PlanetType,
-      resolve: species =>
-        species.homeworld ? getObjectFromUrl(species.homeworld) : null,
+      resolve: ({ homeworld }) =>
+        homeworld && !homeworld.endsWith('/null')
+          ? getObjectFromUrl(homeworld)
+          : null,
       description: 'A planet that this species originates from.',
     },
     personConnection: connectionFromUrls('SpeciesPeople', 'people', PersonType),
