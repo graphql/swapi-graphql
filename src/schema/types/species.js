@@ -97,8 +97,12 @@ have skin.`,
     },
     homeworld: {
       type: PlanetType,
-      resolve: species =>
-        species.homeworld ? getObjectFromUrl(species.homeworld) : null,
+      // SWAPI uses a /planets/null URL for missing homeworlds.
+      // Return null before looking up the nonexistent planet in the cache.
+      resolve: ({ homeworld }) =>
+        homeworld && !homeworld.endsWith('/null')
+          ? getObjectFromUrl(homeworld)
+          : null,
       description: 'A planet that this species originates from.',
     },
     personConnection: connectionFromUrls('SpeciesPeople', 'people', PersonType),
