@@ -62,11 +62,11 @@
     import React from 'react';
     import ReactDOM from 'react-dom/client';
     import { GraphiQL } from 'graphiql';
-    import { useGraphiQL } from '@graphiql/react';
     import { createTransport } from '@graphiql/toolkit';
     import 'graphiql/setup-workers/esm.sh';
 
     const parameters = Object.fromEntries(new URLSearchParams(window.location.search));
+    delete parameters.operationName;
 
     // if variables was provided, try to format it.
     if (parameters.variables) {
@@ -94,11 +94,6 @@
       updateURL();
     }
 
-    function onEditOperationName(newOperationName) {
-      parameters.operationName = newOperationName;
-      updateURL();
-    }
-
     function updateURL() {
       var newSearch =
         '?' +
@@ -121,40 +116,14 @@
       url: parameters.fetchURL || '/graphql',
     });
 
-    // GraphiQL 6 selects operations through its editor store.
-    function RestoreOperation({ name }) {
-      const operations = useGraphiQL(state => state.operations);
-      const setOperationName = useGraphiQL(state => state.actions.setOperationName);
-      const restored = React.useRef(false);
-
-      React.useEffect(() => {
-        if (
-          !restored.current &&
-          operations?.some(operation => operation.name?.value === name)
-        ) {
-          restored.current = true;
-          setOperationName(name);
-        }
-      }, [name, operations, setOperationName]);
-
-      return null;
-    }
-
     function App() {
-      return React.createElement(
-        GraphiQL,
-        {
-          transport,
-          initialQuery: parameters.query,
-          initialVariables: parameters.variables,
-          onEditQuery,
-          onEditVariables,
-          onEditOperationName,
-        },
-        parameters.operationName
-          ? React.createElement(RestoreOperation, { name: parameters.operationName })
-          : null,
-      );
+      return React.createElement(GraphiQL, {
+        transport,
+        initialQuery: parameters.query,
+        initialVariables: parameters.variables,
+        onEditQuery,
+        onEditVariables,
+      });
     }
 
     const container = document.getElementById('graphiql');
