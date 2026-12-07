@@ -49,8 +49,8 @@ const { nodeInterface, nodeField } = nodeDefinitions(
     return getObjectFromTypeAndId(type, id);
   },
   obj => {
-    const parts = obj.url.split('/');
-    return swapiTypeToGraphQLType(parts[parts.length - 3]);
+    const parts = obj.url.replace(/\/$/, '').split('/');
+    return swapiTypeToGraphQLType(parts[parts.length - 2]);
   },
 );
 

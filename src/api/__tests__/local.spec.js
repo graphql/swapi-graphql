@@ -7,29 +7,28 @@
  */
 
 import { getFromLocalUrl } from '../local';
+import { swapiPath } from '../../schema/constants';
 
 describe('Local API Wrapper', () => {
   it('Gets a person', async () => {
-    const luke = await getFromLocalUrl('https://swapi.tech/api/people/1/');
-    expect(luke.name).toBe('Luke Skywalker');
-    const threePO = await getFromLocalUrl('https://swapi.tech/api/people/2/');
-    expect(threePO.name).toBe('C-3PO');
+    const luke = await getFromLocalUrl(`${swapiPath}/people/1`);
+    expect(luke.properties.name).toBe('Luke Skywalker');
+    const threePO = await getFromLocalUrl(`${swapiPath}/people/2`);
+    expect(threePO.properties.name).toBe('C-3PO');
   });
 
   it('Gets pages', async () => {
-    const firstPeople = await getFromLocalUrl('https://swapi.tech/api/people/');
+    const firstPeople = await getFromLocalUrl(`${swapiPath}/people`);
     expect(firstPeople.results.length).toBe(10);
-    expect(firstPeople.results[0].name).toBe('Luke Skywalker');
-    const secondPeople = await getFromLocalUrl(
-      'https://swapi.tech/api/people/?page=2',
-    );
+    expect(firstPeople.results[0].properties.name).toBe('Luke Skywalker');
+    const secondPeople = await getFromLocalUrl(firstPeople.next);
     expect(secondPeople.results.length).toBe(10);
-    expect(secondPeople.results[0].name).toBe('Anakin Skywalker');
+    expect(secondPeople.results[0].properties.name).toBe('Anakin Skywalker');
   });
 
   it('Gets first page by default', async () => {
-    const people = await getFromLocalUrl('https://swapi.tech/api/people/');
+    const people = await getFromLocalUrl(`${swapiPath}/people`);
     expect(people.results.length).toBe(10);
-    expect(people.results[0].name).toBe('Luke Skywalker');
+    expect(people.results[0].properties.name).toBe('Luke Skywalker');
   });
 });
