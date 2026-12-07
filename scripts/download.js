@@ -50,18 +50,29 @@ async function cacheResources() {
     let url = `${swapiPath}/${name}`;
 
     while (url != null) {
-      const response = await fetch(url, { agent });
+      // List endpoints return summaries unless expanded records are requested.
+      const requestUrl = new URL(url);
+      requestUrl.searchParams.set('expanded', 'true');
+      const response = await fetch(requestUrl.toString(), { agent });
+      if (!response.ok) {
+        throw new Error(
+          `SWAPI returned HTTP ${response.status} for ${requestUrl}`,
+        );
+      }
       const text = await response.text();
 
       const data = JSON.parse(replaceHttp(text));
 
+      if (data.next) {
+        data.next = normalizeUrl(data.next);
+      }
       cache[normalizeUrl(url)] = data;
       for (const obj of data.result || data.results || []) {
         const itemUrl = obj.url || obj.properties.url;
         cache[normalizeUrl(itemUrl)] = obj;
       }
 
-      url = data.next ? data.next.replace('http:', 'https:') : null;
+      url = data.next || null;
     }
   }
 
