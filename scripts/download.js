@@ -39,14 +39,44 @@ function normalizeUrl(url) {
 }
 
 /**
+ * Fill omitted relationships using the links on the other end.
+ * Keep any relationship arrays supplied directly by SWAPI.
+ */
+function addReverseLinks(cache, records, sourceLinks, targetField) {
+  const linksByTarget = new Map();
+
+  for (const source of records) {
+    for (const url of sourceLinks(source)) {
+      const targetUrl = normalizeUrl(url);
+      if (!linksByTarget.has(targetUrl)) {
+        linksByTarget.set(targetUrl, new Set());
+      }
+      linksByTarget.get(targetUrl).add(source.url);
+    }
+  }
+
+  for (const [url, links] of linksByTarget) {
+    const entry = cache[url];
+    if (entry) {
+      const target = entry.properties || entry;
+      if (target[targetField] == null) {
+        target[targetField] = Array.from(links);
+      }
+    }
+  }
+}
+
+/**
  * Iterate through the resources, fetch from the URL, convert the results into
  * objects, then generate and print the cache.
  */
 async function cacheResources() {
   const agent = new Agent({ keepAlive: true });
   const cache = {};
+  const records = {};
 
   for (const name of resources) {
+    records[name] = [];
     let url = `${swapiPath}/${name}`;
 
     while (url != null) {
@@ -68,13 +98,29 @@ async function cacheResources() {
       }
       cache[normalizeUrl(url)] = data;
       for (const obj of data.result || data.results || []) {
-        const itemUrl = obj.url || obj.properties.url;
-        cache[normalizeUrl(itemUrl)] = obj;
+        const item = obj.properties || obj;
+        cache[normalizeUrl(obj.url || item.url)] = obj;
+        records[name].push(item);
       }
 
       url = data.next || null;
     }
   }
+
+  addReverseLinks(
+    cache,
+    records.people,
+    person => (person.homeworld ? [person.homeworld] : []),
+    'residents',
+  );
+  addReverseLinks(cache, records.films, film => film.planets || [], 'films');
+  addReverseLinks(cache, records.films, film => film.species || [], 'films');
+  addReverseLinks(
+    cache,
+    records.species,
+    species => species.people || [],
+    'species',
+  );
 
   return cache;
 }
